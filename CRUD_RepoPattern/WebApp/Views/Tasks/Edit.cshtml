@@ -1,0 +1,51 @@
+@model BusinessLogicLayer.Models.Tasks
+
+<h2>Edit Task</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="TaskID" />
+
+    <div>
+        <label asp-for="Title">Task Title:</label>
+        <input asp-for="Title" placeholder="Enter task title" />
+        <span asp-validation-for="Title"></span>
+    </div>
+
+    <div>
+        <label asp-for="Description">Description:</label>
+        <textarea asp-for="Description" rows="3" placeholder="Enter task description"></textarea>
+        <span asp-validation-for="Description"></span>
+    </div>
+
+    <div>
+        <label asp-for="Status">Status:</label>
+        <select asp-for="Status">
+            <option value="">-- Select Status --</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+        </select>
+        <span asp-validation-for="Status"></span>
+    </div>
+
+    <div>
+        <label asp-for="Priority">Priority:</label>
+        <select asp-for="Priority">
+            <option value="">-- Select Priority --</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+        <span asp-validation-for="Priority"></span>
+    </div>
+
+    <div>
+        <label asp-for="DueDate">Due Date:</label>
+        <input asp-for="DueDate" type="date" />
+        <span asp-validation-for="DueDate"></span>
+    </div>
+
+    <div>
+        <button type="submit">Update Task</button>
+        <a asp-action="Index">Back to List</a>
+    </div>
+</form>

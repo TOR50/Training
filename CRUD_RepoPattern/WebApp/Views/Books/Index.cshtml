@@ -1,0 +1,34 @@
+@model IEnumerable<BusinessLogicLayer.Models.Books>
+
+<h2>Books Management</h2>
+<p><a asp-action="Create">+ Add New Book</a></p>
+
+@if (TempData["Success"] != null)
+{
+    <div>
+        <p>@TempData["Success"]</p>
+    </div>
+}
+
+@if (Model != null && Model.Count() > 0)
+{
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>
+                <strong>ID:</strong> @item.BookID | 
+                <strong>Title:</strong> @item.Title | 
+                <strong>Author:</strong> @item.Author | 
+                <strong>ISBN:</strong> @item.ISBN | 
+                <strong>Published:</strong> @item.PublicationDate.ToString("yyyy-MM-dd") | 
+                <strong>Price:</strong> $@item.Price.ToString("F2") |
+                <a asp-action="Edit" asp-route-id="@item.BookID">Edit</a> | 
+                <a asp-action="Delete" asp-route-id="@item.BookID" onclick="return confirm('Are you sure you want to delete this book?');">Delete</a>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>No books found. <a asp-action="Create">Create one</a>.</p>
+}

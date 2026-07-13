@@ -1,0 +1,27 @@
+@model BusinessLogicLayer.Models.Users
+
+<h2>Add New User</h2>
+<form asp-action="Create" method="post">
+    <div>
+        <label asp-for="Name">Full Name:</label>
+        <input asp-for="Name" placeholder="Enter user name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <div>
+        <label asp-for="Email">Email Address:</label>
+        <input asp-for="Email" type="email" placeholder="Enter email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div>
+        <label asp-for="Password">Password:</label>
+        <input asp-for="Password" type="password" placeholder="Enter password" />
+        <span asp-validation-for="Password"></span>
+    </div>
+
+    <div>
+        <button type="submit">Save User</button>
+        <a asp-action="Index">Back to List</a>
+    </div>
+</form>

@@ -1,0 +1,35 @@
+@model IEnumerable<BusinessLogicLayer.Models.Tasks>
+
+<h2>Tasks Management</h2>
+<p><a asp-action="Create">+ Add New Task</a></p>
+
+@if (TempData["Success"] != null)
+{
+    <div>
+        <p>@TempData["Success"]</p>
+    </div>
+}
+
+@if (Model != null && Model.Count() > 0)
+{
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>
+                <strong>ID:</strong> @item.TaskID | 
+                <strong>Title:</strong> @item.Title | 
+                <strong>Description:</strong> @item.Description | 
+                <strong>Status:</strong> @item.Status | 
+                <strong>Priority:</strong> @item.Priority | 
+                <strong>Due Date:</strong> @item.DueDate.ToString("yyyy-MM-dd") | 
+                <strong>Created:</strong> @item.CreatedDate.ToString("yyyy-MM-dd") |
+                <a asp-action="Edit" asp-route-id="@item.TaskID">Edit</a> | 
+                <a asp-action="Delete" asp-route-id="@item.TaskID" onclick="return confirm('Are you sure you want to delete this task?');">Delete</a>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>No tasks found. <a asp-action="Create">Create one</a>.</p>
+}

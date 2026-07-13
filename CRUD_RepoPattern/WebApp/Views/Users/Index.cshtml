@@ -1,0 +1,31 @@
+@model IEnumerable<BusinessLogicLayer.Models.Users>
+
+<h2>Users Management</h2>
+<p><a asp-action="Create">+ Add New User</a></p>
+
+@if (TempData["Success"] != null)
+{
+    <div>
+        <p>@TempData["Success"]</p>
+    </div>
+}
+
+@if (Model != null && Model.Count() > 0)
+{
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>
+                <strong>ID:</strong> @item.ID | 
+                <strong>Name:</strong> @item.Name | 
+                <strong>Email:</strong> @item.Email |
+                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> | 
+                <a asp-action="Delete" asp-route-id="@item.ID" onclick="return confirm('Are you sure you want to delete this user?');">Delete</a>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>No users found. <a asp-action="Create">Create one</a>.</p>
+}
